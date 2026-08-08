@@ -200,7 +200,7 @@ button, input, textarea { font-family: inherit; outline: none; border: none; }
   position: absolute;
   inset: 0;
   opacity: 0.02;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves[...]");
 }
 @media (min-width: 768px) {
   .bg-orb-1 { width: 500px; height: 500px; }
@@ -858,4 +858,16 @@ button, input, textarea { font-family: inherit; outline: none; border: none; }
     scroll-behavior: auto !important;
   }
   .animate-on-scroll { opacity: 1 !important; transform: none !important; }
+}
+
+/* --------------------------------------------------- */
+/* TEMP FIX: Ensure content is visible even if JS fails */
+/* If a runtime JS error prevents the IntersectionObserver from adding */
+/* the "animate-in" class, many elements stay hidden (opacity:0). */
+/* This override makes the content visible while you investigate the */
+/* underlying JS error. Remove this once the script error is fixed. */
+
+.animate-on-scroll {
+  opacity: 1 !important;
+  transform: none !important;
 }
