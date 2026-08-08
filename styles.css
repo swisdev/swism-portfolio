@@ -860,6 +860,34 @@ button, input, textarea { font-family: inherit; outline: none; border: none; }
   .animate-on-scroll { opacity: 1 !important; transform: none !important; }
 }
 
+/* ------------------------------------------------------------------ */
+/* ICON RENDER FIX
+   Ensure inline SVG icons inherit the current text color and are visible
+   across browsers. This fixes icons that were present in the DOM but
+   invisible because their fill/stroke were not set. */
+
+.nav-desktop svg,
+.mobile-menu-btn svg,
+.social-pill svg,
+.contact-icon-wrap svg,
+.skill-icon svg,
+.btn-primary svg,
+.experience-title-row svg,
+.footer-social-links svg,
+.project-arrow svg {
+  stroke: currentColor !important;
+  fill: currentColor !important;
+  width: 1em !important;
+  height: 1em !important;
+  vertical-align: middle;
+}
+
+/* Fallback sizing for icon containers (keeps layout stable) */
+.skill-icon svg { width: 2.25rem !important; height: 2.25rem !important; }
+.contact-icon-wrap svg { width: 1.25rem !important; height: 1.25rem !important; }
+
+/* ------------------------------------------------------------------ */
+
 /* --------------------------------------------------- */
 /* TEMP FIX: Ensure content is visible even if JS fails */
 /* If a runtime JS error prevents the IntersectionObserver from adding */
