@@ -200,7 +200,7 @@ button, input, textarea { font-family: inherit; outline: none; border: none; }
   position: absolute;
   inset: 0;
   opacity: 0.02;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves[...]");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
 @media (min-width: 768px) {
   .bg-orb-1 { width: 500px; height: 500px; }
@@ -860,9 +860,8 @@ button, input, textarea { font-family: inherit; outline: none; border: none; }
   .animate-on-scroll { opacity: 1 !important; transform: none !important; }
 }
 
-/* ------------------------------------------------------------------ */
-/* ICON RENDER FIX
-   Ensure inline SVG icons inherit the current text color and are visible
+/* ======== ICON RENDER FIX ======== */
+/* Ensure inline SVG icons inherit the current text color and are visible
    across browsers. This fixes icons that were present in the DOM but
    invisible because their fill/stroke were not set. */
 
@@ -885,17 +884,3 @@ button, input, textarea { font-family: inherit; outline: none; border: none; }
 /* Fallback sizing for icon containers (keeps layout stable) */
 .skill-icon svg { width: 2.25rem !important; height: 2.25rem !important; }
 .contact-icon-wrap svg { width: 1.25rem !important; height: 1.25rem !important; }
-
-/* ------------------------------------------------------------------ */
-
-/* --------------------------------------------------- */
-/* TEMP FIX: Ensure content is visible even if JS fails */
-/* If a runtime JS error prevents the IntersectionObserver from adding */
-/* the "animate-in" class, many elements stay hidden (opacity:0). */
-/* This override makes the content visible while you investigate the */
-/* underlying JS error. Remove this once the script error is fixed. */
-
-.animate-on-scroll {
-  opacity: 1 !important;
-  transform: none !important;
-}
